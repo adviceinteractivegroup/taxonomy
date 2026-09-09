@@ -5,7 +5,10 @@ const _ = require('lodash');
 
 // simple find
 const find = (gcid, directory, done) => {
-  csv()
+  csv({
+    trim: false,       // Fixes the trimStart crash completely
+    checkType: false   // Keeps all columns as strings so matching always works
+  })
     .fromFile(`${__dirname}/taxonomy.csv`)
     .then((cats) => {
       const google = _.filter(cats, {
